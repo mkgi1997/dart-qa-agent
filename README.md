@@ -2,7 +2,11 @@
 
 세명대학교 자연어처리 기말 프로젝트. 공시 이벤트 분류기를 **도구 하나로 포함한 질의응답 에이전트**(메인)를 BM25 기반 단일 검색 RAG(베이스라인)와 같은 평가셋에서 비교한다.
 
-저장소: https://github.com/mkgi1997/dart-qa-agent · 리포트: [`docs/report.docx`](docs/report.docx) · 최종 결과 노트북: [`notebooks/05_final_results.ipynb`](notebooks/05_final_results.ipynb)
+> **채점하실 때 빠른 안내**
+> 1. **리포트**: [`docs/report.docx`](docs/report.docx) (제출 PDF와 같은 내용, 원본 [`docs/report_submit.md`](docs/report_submit.md))
+> 2. **결과 확인 (실행 불필요)**: [`notebooks/05_final_results.ipynb`](notebooks/05_final_results.ipynb) 를 GitHub에서 열면 리포트의 표·그림·오답 전체가 실행 결과째로 보입니다.
+> 3. **데모 직접 실행 (전체 상장사 2,435개사, 약 10분)**: [Drive 공유 폴더](https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS)를 내 드라이브에 바로가기 추가 → [06 노트북 Colab에서 열기](https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb) → 런타임 유형 T4 GPU → 모두 실행. 자세한 순서는 [데모 실행](#데모-실행-전체-상장사-2435개사에-질문하기) 절.
+> 4. **실행 과정 기록**: `notebooks/00~04` 는 수집·분류기 학습·QA 평가·데모/안전성 점검을 실제로 돌린 결과를 남긴 노트북입니다(다시 돌리려면 DART 키와 여러 날의 수집이 필요).
 
 > 예: "A사가 2026년에 유상증자 결정을 몇 번 공시했어?" → "2회입니다. (근거: 2026-03-○○ 주요사항보고서(유상증자결정), …)"
 
