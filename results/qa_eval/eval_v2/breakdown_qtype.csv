@@ -1,0 +1,5 @@
+﻿qtype,n,note,answer_acc|A,answer_acc|C,answer_acc|C-1,grounded_acc|A,grounded_acc|C,grounded_acc|C-1,recall_at_5|A,recall_at_5|C,recall_at_5|C-1
+compare,39,,0.0,0.667,0.333,0.0,0.641,0.282,0.077,,0.888
+count,46,,0.304,0.978,0.522,0.174,0.978,0.37,0.294,,0.769
+lookup,38,,0.474,0.842,0.711,0.447,0.842,0.658,0.553,0.818,0.864
+sum,32,,0.031,0.375,0.031,0.0,0.375,0.031,0.344,0.914,0.617

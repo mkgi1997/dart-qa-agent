@@ -1,0 +1,20 @@
+# 키·비밀
+.env
+*.key
+# 대용량·재생성 가능한 데이터 (샘플과 수집 스크립트만 공개)
+data/raw/
+data/interim/
+data/external/
+# 모델 실행 원기록·체크포인트 (용량 큼, 원문 발췌 포함)
+results/runs/
+models/
+*.safetensors
+*.pt
+*.tmp
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# 전체 상장사 수집본·색인, Drive 동기화 묶음
+data_full/
+sync/
+*.tar.gz

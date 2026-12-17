@@ -1,0 +1,41 @@
+﻿qid,qtype,C,C-1,pair
+q003,lookup,False,False,둘 다 오답
+q004,lookup,True,False,C만 정답
+q016,lookup,True,True,둘 다 정답
+q018,lookup,False,False,둘 다 오답
+q028,lookup,True,True,둘 다 정답
+q029,lookup,False,False,둘 다 오답
+q037,lookup,True,True,둘 다 정답
+q040,lookup,True,True,둘 다 정답
+q041,lookup,True,True,둘 다 정답
+q049,lookup,True,True,둘 다 정답
+q051,count,True,True,둘 다 정답
+q062,count,True,True,둘 다 정답
+q063,count,True,True,둘 다 정답
+q070,count,True,False,C만 정답
+q074,count,True,False,C만 정답
+q077,count,True,True,둘 다 정답
+q084,count,True,True,둘 다 정답
+q087,count,False,False,둘 다 오답
+q089,count,False,False,둘 다 오답
+q097,count,False,True,C-1만 정답
+q099,count,True,True,둘 다 정답
+q110,count,True,True,둘 다 정답
+q116,sum,False,False,둘 다 오답
+q119,sum,False,False,둘 다 오답
+q121,sum,False,False,둘 다 오답
+q128,sum,False,False,둘 다 오답
+q132,sum,False,False,둘 다 오답
+q134,sum,True,True,둘 다 정답
+q142,sum,True,False,C만 정답
+q145,sum,True,False,C만 정답
+q155,compare,False,False,둘 다 오답
+q156,compare,False,False,둘 다 오답
+q161,compare,False,False,둘 다 오답
+q164,compare,False,False,둘 다 오답
+q171,compare,False,False,둘 다 오답
+q176,compare,False,False,둘 다 오답
+q182,compare,False,False,둘 다 오답
+q183,compare,False,False,둘 다 오답
+q193,compare,False,False,둘 다 오답
+q194,compare,False,False,둘 다 오답

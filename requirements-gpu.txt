@@ -1,0 +1,8 @@
+# Colab T4 생성 모델용. torch는 Colab 기본 설치본 사용(노트북에서 버전 기록)
+transformers==5.24.1
+accelerate==1.16.0
+bitsandbytes==0.50.2
+# 시스템 B 임베딩 (google/embeddinggemma-300m). 실제 로드는 아직 검증 전
+sentence-transformers==6.3.0
+# 데모 (2026-12-07 기준 최신, tests/test_demo.py 통과)
+gradio==6.33.0

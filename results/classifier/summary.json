@@ -1,0 +1,110 @@
+{
+  "data": {
+    "dir": "/content/drive/MyDrive/dart-qa-agent/data",
+    "companies": 129,
+    "docs": 3212,
+    "train": 1734,
+    "valid": 538,
+    "test": 940,
+    "label_counts": {
+      "유상증자결정": {
+        "train": 150,
+        "valid": 40,
+        "test": 89
+      },
+      "전환사채권발행결정": {
+        "train": 82,
+        "valid": 28,
+        "test": 50
+      },
+      "자기주식취득결정": {
+        "train": 38,
+        "valid": 12,
+        "test": 36
+      },
+      "단일판매·공급계약체결": {
+        "train": 150,
+        "valid": 69,
+        "test": 104
+      },
+      "최대주주변경": {
+        "train": 43,
+        "valid": 12,
+        "test": 22
+      },
+      "기타": {
+        "train": 1271,
+        "valid": 377,
+        "test": 639
+      }
+    }
+  },
+  "tfidf": {
+    "C": 100.0
+  },
+  "macro_f1": {
+    "TF-IDF+LR|valid": {
+      "f1": 0.988,
+      "ci": [
+        0.966,
+        1.0
+      ]
+    },
+    "TF-IDF+LR|test": {
+      "f1": 0.995,
+      "ci": [
+        0.988,
+        1.0
+      ]
+    },
+    "klue/roberta-base|valid": {
+      "f1": 0.998,
+      "ci": [
+        0.992,
+        1.0
+      ]
+    },
+    "klue/roberta-base|test": {
+      "f1": 0.996,
+      "ci": [
+        0.99,
+        1.0
+      ]
+    }
+  },
+  "leakage_ablation_tfidf": {
+    "valid": {
+      "가림(본 실험)": 0.9876,
+      "가리지 않음(대조)": 0.9862
+    },
+    "test": {
+      "가림(본 실험)": 0.9945,
+      "가리지 않음(대조)": 0.9935
+    }
+  },
+  "selected": "klue/roberta-base",
+  "roberta": {
+    "seeds": [
+      {
+        "seed": 42,
+        "best_epoch": 2,
+        "valid_macro_f1": 0.9976695448067735,
+        "test_macro_f1": 0.9963135290023396
+      },
+      {
+        "seed": 43,
+        "best_epoch": 1,
+        "valid_macro_f1": 0.990781542043,
+        "test_macro_f1": 0.9963135290023396
+      },
+      {
+        "seed": 44,
+        "best_epoch": 2,
+        "valid_macro_f1": 0.9976695448067735,
+        "test_macro_f1": 0.9971144620641442
+      }
+    ],
+    "best_seed": 42
+  },
+  "paired_diff_test": "테스트 Macro-F1 차이 (RoBERTa − TF-IDF) = +0.0018, 95% 부트스트랩 구간 [+0.0000, +0.0064]"
+}

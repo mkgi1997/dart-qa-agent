@@ -1,0 +1,15 @@
+# 수집·전처리 (CPU). 테스트 검증 환경: Python 3.13 + pandas 3.0.5 / pandas 2.2.3 둘 다 통과.
+# Colab 기본 패키지(pandas, requests, lxml)를 다른 버전으로 덮어쓰면 google-colab과 충돌하므로 하한만 두고,
+# 실제 설치 버전은 노트북에서 `pip freeze`로 기록한다(results/pip_freeze_*.txt).
+requests>=2.31
+pandas>=2.2
+lxml>=5.0
+beautifulsoup4==4.15.0
+tqdm>=4.66
+pytest==9.1.1
+# 전처리·검색 (2026-12-01 기준 최신, 이 버전으로 테스트 통과)
+kiwipiepy==0.25.1
+rank-bm25==0.2.2
+numpy>=1.26
+# 확대 색인 BM25 희소 행렬 (Colab 기본 설치본과 충돌 없게 하한만)
+scipy>=1.11
