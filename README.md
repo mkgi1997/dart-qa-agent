@@ -171,7 +171,7 @@ GitHub에는 원문·색인이 없으므로, 그대로 04 노트북을 돌리면
 1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS
 2. 폴더 이름 오른쪽 ⋮ → **정리 → 바로가기 추가 → 내 드라이브** (복사가 아니라서 내 Drive 용량을 쓰지 않음)
 3. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
-4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. Drive 연결 허용 창이 뜨면 허용
+4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. "Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**, Drive 연결 허용 창이 뜨면 허용
 5. 마지막 셀의 "데모 새 창으로 열기"를 누르면 Gradio 데모가 열린다
 
 노트북이 저장소를 `/content/dart-qa-agent`로 받고, 공유 폴더(`/content/drive/MyDrive/dart-qa-agent-demo-data`, 다른 위치면 환경변수 `DARTQA_DEMO_DATA`)를 `data_full/`·`data/models/`로 연결한다. 생성 모델 `google/gemma-4-E4B-it`는 Hugging Face에서 자동으로 받는다.
