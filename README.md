@@ -168,7 +168,7 @@ python scripts/run_qa.py --systems A,B,C,C-1 --questions <문항.jsonl> --split 
 GitHub에는 원문·색인이 없으므로, 그대로 04 노트북을 돌리면 데모 데이터가 없다. 처음부터 만들면 OpenDART 개인 키 하루 한도(2만 건) 때문에 **수집 4~5일 + 색인 약 1시간 20분**이 걸린다. 그래서 완성된 색인과 학습된 분류기를 Google Drive로 공유한다.
 
 **바로 실행 (권장, 약 10분)**
-1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): **DEMO_DATA_LINK**
+1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS
 2. 폴더 이름 오른쪽 ⋮ → **정리 → 바로가기 추가 → 내 드라이브** (복사가 아니라서 내 Drive 용량을 쓰지 않음)
 3. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
 4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. Drive 연결 허용 창이 뜨면 허용
