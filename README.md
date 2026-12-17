@@ -5,7 +5,7 @@
 > **채점하실 때 빠른 안내**
 > 1. **리포트**: [`docs/report.docx`](docs/report.docx) (제출 PDF와 같은 내용, 원본 [`docs/report_submit.md`](docs/report_submit.md))
 > 2. **결과 확인 (실행 불필요)**: [`notebooks/05_final_results.ipynb`](notebooks/05_final_results.ipynb) 를 GitHub에서 열면 리포트의 표·그림·오답 전체가 실행 결과째로 보입니다.
-> 3. **데모 직접 실행 (전체 상장사 2,435개사, 약 10분)**: [Drive 공유 폴더](https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS)를 내 드라이브에 바로가기 추가 → [06 노트북 Colab에서 열기](https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb) → 런타임 유형 T4 GPU → 모두 실행. 자세한 순서는 [데모 실행](#데모-실행-전체-상장사-2435개사에-질문하기) 절.
+> 3. **데모 직접 실행 (전체 상장사 2,435개사, 약 15~20분)**: [06 노트북 Colab에서 열기](https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb) → 런타임 유형 T4 GPU → 모두 실행(Drive 연결 허용). 데모 데이터는 노트북이 [공유 폴더](https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS)에서 알아서 받습니다. 자세한 순서는 [데모 실행](#데모-실행-전체-상장사-2435개사에-질문하기) 절.
 > 4. **실행 과정 기록**: `notebooks/00~04` 는 수집·분류기 학습·QA 평가·데모/안전성 점검을 실제로 돌린 결과를 남긴 노트북입니다(다시 돌리려면 DART 키와 여러 날의 수집이 필요).
 
 > 예: "A사가 2026년에 유상증자 결정을 몇 번 공시했어?" → "2회입니다. (근거: 2026-03-○○ 주요사항보고서(유상증자결정), …)"
@@ -171,14 +171,16 @@ python scripts/run_qa.py --systems A,B,C,C-1 --questions <문항.jsonl> --split 
 
 GitHub에는 원문·색인이 없으므로, 그대로 04 노트북을 돌리면 데모 데이터가 없다. 처음부터 만들면 OpenDART 개인 키 하루 한도(2만 건) 때문에 **수집 4~5일 + 색인 약 1시간 20분**이 걸린다. 그래서 완성된 색인과 학습된 분류기를 Google Drive로 공유한다.
 
-**바로 실행 (권장, 약 10분)**
-1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS
-2. 위쪽 폴더 이름 옆 ▾ → **정리 → 바로가기 추가 → 내 드라이브 → 추가** (복사가 아니라서 내 Drive 용량을 쓰지 않음). 바로가기를 어디에 어떤 이름으로 두든 노트북이 찾아 쓰고, 이 단계를 건너뛰면 폴더를 직접 내려받는다(약 1.8GB, 5~10분 더 걸림)
-3. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
-4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. "Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**, Drive 연결 허용 창이 뜨면 허용
-5. 마지막 셀의 "데모 새 창으로 열기"를 누르면 Gradio 데모가 열린다
+**바로 실행 (약 15~20분, 대부분 데이터·모델 받는 시간)**
+1. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
+2. **런타임 → 런타임 유형 변경 → T4 GPU**
+3. **런타임 → 모두 실행**. "Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**, Drive 연결 허용 창이 뜨면 허용
 
-노트북이 저장소를 `/content/dart-qa-agent`로 받고, 공유 폴더(`/content/drive/MyDrive/dart-qa-agent-demo-data`, 다른 위치면 환경변수 `DARTQA_DEMO_DATA`)를 `data_full/`·`data/models/`로 연결한다. 생성 모델 `google/gemma-4-E4B-it`는 Hugging Face에서 자동으로 받는다.
+끝나면 마지막 셀의 "데모 새 창으로 열기"를 누르면 Gradio 데모가 열린다. 노트북이 공유 폴더 `dart-qa-agent-demo-data`(약 1.8GB, 보기 권한: https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS)를 직접 내려받아 쓴다.
+
+**(선택) 더 빠르게**: 위 공유 폴더를 열어 폴더 이름 옆 ▾ → **정리 → 바로가기 추가 → 내 드라이브 → 추가**를 해 두면, 노트북이 내려받지 않고 Drive에서 바로 읽어 5~10분 줄어든다(복사가 아니라 내 Drive 용량을 쓰지 않음, 어디에 어떤 이름으로 두든 찾음).
+
+노트북은 저장소를 `/content/dart-qa-agent`로 받고, 공유 폴더(바로가기, 환경변수 `DARTQA_DEMO_DATA`로 지정한 경로, 또는 내려받은 `/content/demo-data`)를 `data_full/`·`data/models/`로 연결한다. 생성 모델 `google/gemma-4-E4B-it`는 Hugging Face에서 자동으로 받는다.
 
 | 공유 폴더 안 | 내용 |
 |---|---|
