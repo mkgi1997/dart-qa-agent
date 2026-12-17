@@ -62,6 +62,7 @@ notebooks/
   03_qa_systems.ipynb            색인·평가셋·A/C/C-1 실행·채점
   04_demo_safety.ipynb           전체 상장사 색인, Gradio 데모, 편향·안전성 점검
   05_final_results.ipynb         최종 결과 모음(제출용): 검수 후 평가 155문항 표·그래프, 오답 전체 표, 안전성, 데모 화면. CPU 1분 이내
+  06_demo_quickstart.ipynb       전체 상장사 데모 바로 실행 (Drive 공유 색인 사용, T4)
 tests/               모의 OpenDART 서버·가짜 코퍼스·가짜 모델로 시험 (키·GPU 없이 실행)
 data/                데이터 (data/README.md 참고)
 ```
@@ -162,7 +163,28 @@ python scripts/run_qa.py --systems A,B,C,C-1 --questions <문항.jsonl> --split 
 - [x] 리포트 `docs/report.docx`(원본 `docs/report_submit.md`, 점검표 전체 `docs/report_appendix.md`)
 - [x] GitHub 저장소 공개 (https://github.com/mkgi1997/dart-qa-agent). 공시 원문·수집 원자료는 올리지 않음
 
-## 데모 실행 (04 노트북)
+## 데모 실행: 전체 상장사 2,435개사에 질문하기
+
+GitHub에는 원문·색인이 없으므로, 그대로 04 노트북을 돌리면 데모 데이터가 없다. 처음부터 만들면 OpenDART 개인 키 하루 한도(2만 건) 때문에 **수집 4~5일 + 색인 약 1시간 20분**이 걸린다. 그래서 완성된 색인과 학습된 분류기를 Google Drive로 공유한다.
+
+**바로 실행 (권장, 약 10분)**
+1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): **DEMO_DATA_LINK**
+2. 폴더 이름 오른쪽 ⋮ → **정리 → 바로가기 추가 → 내 드라이브** (복사가 아니라서 내 Drive 용량을 쓰지 않음)
+3. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
+4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. Drive 연결 허용 창이 뜨면 허용
+5. 마지막 셀의 "데모 새 창으로 열기"를 누르면 Gradio 데모가 열린다
+
+노트북이 저장소를 `/content/dart-qa-agent`로 받고, 공유 폴더(`/content/drive/MyDrive/dart-qa-agent-demo-data`, 다른 위치면 환경변수 `DARTQA_DEMO_DATA`)를 `data_full/`·`data/models/`로 연결한다. 생성 모델 `google/gemma-4-E4B-it`는 Hugging Face에서 자동으로 받는다.
+
+| 공유 폴더 안 | 내용 |
+|---|---|
+| `data_full/index/` | 전체 상장사 원문 검색 색인: `full_index.sqlite`(문서·청크), `bm25_full.npz`, `bm25_vocab.json`, `full_index_info.json` (청크 255,188개) |
+| `data_full/interim/disclosures.csv`, `data_full/companies_full.csv` | 공시 목록 167,588건(OpenDART list.json 필드 + 약지도 라벨), 기업 목록 |
+| `data/models/classifier/` | 02 노트북에서 학습한 분류기(`klue_roberta`, `tfidf_lr`) |
+
+원문 ZIP과 OpenDART API 원응답 캐시는 공유하지 않는다.
+
+**처음부터 만들기**: `scripts/collect_full.py`로 전체 상장사 수집(여러 날) → 아래 명령으로 색인 → 04 노트북.
 
 ```bash
 python scripts/build_full_index.py --full-dir <data_full> --cache-root <data> --work /content/full_local
@@ -193,7 +215,7 @@ python scripts/build_full_index.py --full-dir <data_full> --cache-root <data> --
 | 있음 | 없음 (이유 → 다시 만드는 방법) |
 |---|---|
 | `src/`, `scripts/`, `tests/` 코드와 시험 155개 | DART 인증키 (`.env`·Colab 보안 비밀로만 사용) |
-| `notebooks/00~05` (실행 결과 포함) | `data/raw/`, `data/interim/` 공시 목록·원문 캐시 (원문 재배포·용량 → `scripts/collect_dart.py all`) |
-| `data/companies.csv`, `data/qa/` 평가셋 194문항(v2)·검수표 | `data_full/` 전체 상장사 2,435개사 수집본·색인 (수 GB → `scripts/collect_full.py`, `scripts/build_full_index.py`) |
+| `notebooks/00~05` (실행 결과 포함), `06` 데모 바로 실행 | `data/raw/`, `data/interim/` 공시 목록·원문 캐시 (원문 재배포·용량 → `scripts/collect_dart.py all`) |
+| `data/companies.csv`, `data/qa/` 평가셋 194문항(v2)·검수표 | `data_full/` 전체 상장사 색인·공시 목록, 학습된 분류기 (약 1.8GB → **Drive 공유 폴더**, 위 '데모 실행' 절) |
 | `results/` 표·그림·채점 결과(scored.csv)·안전성 점검 | `results/runs/` 모델 실행 원기록, 분류기 체크포인트 (용량, 원문 발췌 포함 → 02·03 노트북 재실행) |
 | `docs/report.docx`(제출 리포트), 원본 `report_submit.md`, 부록·오류 분석 문서 | 외부 입력 `data/external/` (KRX 시가총액 CSV, 직접 내려받기) |
