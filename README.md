@@ -173,7 +173,7 @@ GitHub에는 원문·색인이 없으므로, 그대로 04 노트북을 돌리면
 
 **바로 실행 (권장, 약 10분)**
 1. 공유 폴더 `dart-qa-agent-demo-data` (약 1.8GB, 보기 권한): https://drive.google.com/drive/folders/1pbiW-RbF2iGXrJfzesdvnnswpQ5tTscS
-2. 폴더 이름 오른쪽 ⋮ → **정리 → 바로가기 추가 → 내 드라이브** (복사가 아니라서 내 Drive 용량을 쓰지 않음)
+2. 위쪽 폴더 이름 옆 ▾ → **정리 → 바로가기 추가 → 내 드라이브 → 추가** (복사가 아니라서 내 Drive 용량을 쓰지 않음). 바로가기를 어디에 어떤 이름으로 두든 노트북이 찾아 쓰고, 이 단계를 건너뛰면 폴더를 직접 내려받는다(약 1.8GB, 5~10분 더 걸림)
 3. [`notebooks/06_demo_quickstart.ipynb`](notebooks/06_demo_quickstart.ipynb)를 Colab에서 열기: https://colab.research.google.com/github/mkgi1997/dart-qa-agent/blob/main/notebooks/06_demo_quickstart.ipynb
 4. **런타임 → 런타임 유형 변경 → T4 GPU** → **런타임 → 모두 실행**. "Google에서 작성하지 않은 노트북" 경고가 뜨면 **무시하고 계속**, Drive 연결 허용 창이 뜨면 허용
 5. 마지막 셀의 "데모 새 창으로 열기"를 누르면 Gradio 데모가 열린다
